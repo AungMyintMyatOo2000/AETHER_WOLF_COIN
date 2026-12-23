@@ -1,5 +1,7 @@
-
 .env
 *.db
 __pycache__/
 *.pyc
+AWC_PROJECT.zip
+*_backup.py
+*_backup.html
