@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AETHER WOLF COIN</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:22px 16px;
+ background:linear-gradient(160deg,#071323,#101b31,#080d18);
+ color:#fff;font-family:Arial,sans-serif;
+ min-height:100vh
+}
+.container{max-width:440px;margin:auto}
+.header{text-align:center;padding:22px 10px}
+.logo{font-size:65px}
+h1{font-size:27px;letter-spacing:2px;margin:8px 0;color:#56d9ff}
+.sub{color:#9caec5;font-size:12px;letter-spacing:3px}
+.card{
+ background:#15253a;border:1px solid #29445f;
+ border-radius:18px;padding:20px;margin:14px 0;
+ box-shadow:0 8px 25px #0004
+}
+.balance{text-align:center}
+.balance small{color:#9db2ca}
+.amount{font-size:38px;font-weight:bold;color:#56e0ff;margin:12px}
+.coin{color:#a7bdd5}
+button{
+ width:100%;border:0;border-radius:13px;
+ padding:16px;margin-top:12px;
+ background:linear-gradient(90deg,#087de0,#16c6d5);
+ color:white;font-weight:bold;font-size:16px
+}
+button:active{opacity:.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:#1d3048;padding:17px 10px;border-radius:14px;text-align:center}
+.item .emoji{font-size:27px}
+.item b{display:block;margin:9px 0}
+.item small{color:#a9bfd6}
+.footer{text-align:center;color:#657b96;font-size:11px;margin:25px}
+</style>
+</head>
+<body>
+<div class="container">
+ <div class="header">
+  <div class="logo">🐺</div>
+  <h1>AETHER WOLF</h1>
+  <div class="sub">COIN MINING PLATFORM</div>
+ </div>
+
+ <div class="card balance">
+  <small>YOUR TOTAL BALANCE</small>
+  <div class="amount" id="balance">0.00</div>
+  <div class="coin">AWC COINS</div>
+  <button onclick="mine()">⛏️ START MINING</button>
+  <small id="status">Mining: Manual Mode</small>
+ </div>
+
+ <div class="grid">
+  <div class="item">
+   <div class="emoji">💰</div>
+   <b>Daily Bonus</b>
+   <small>5 AWC</small>
+   <button onclick="daily()">CLAIM</button>
+  </div>
+  <div class="item">
+   <div class="emoji">👥</div>
+   <b>Referral</b>
+   <small>50 AWC / Friend</small>
+   <button onclick="referral()">INVITE</button>
+  </div>
+  <div class="item">
+   <div class="emoji">🏆</div>
+   <b>Leaderboard</b>
+   <small>Top Miners</small>
+   <button onclick="leaderboard()">VIEW</button>
+  </div>
+  <div class="item">
+   <div class="emoji">💎</div>
+   <b>Withdraw</b>
+   <small>Temporarily Closed</small>
+   <button onclick="withdraw()">CLOSED</button>
+  </div>
+ </div>
+ <div class="footer">AETHER WOLF COIN • AWC<br>Powered by Telegram Mini App</div>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+function mine(){
+ alert("Mining backend is not connected yet.");
+}
+function daily(){
+ alert("Daily bonus backend is not connected yet.");
+}
+function referral(){
+ const link = "https://t.me/share/url?url=" +
+ encodeURIComponent("https://t.me/YOUR_BOT_USERNAME?start=" +
+ (tg.initDataUnsafe?.user?.id || ""));
+ tg.openTelegramLink(link);
+}
+function leaderboard(){
+ alert("Leaderboard backend is not connected yet.");
+}
+function withdraw(){
+ alert("Withdrawals are temporarily closed.");
+}
+</script>
+</body>
+</html>
+
